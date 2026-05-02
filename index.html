@@ -1,0 +1,46 @@
+class Makanan:
+    def __init__(self, nama, jenis):
+        self.nama = nama
+        self.jenis = jenis
+        self.status = "Utuh"
+        self.nutrisi_terserap = False
+
+    def __str__(self):
+        return f"{self.nama} ({self.status})"
+
+class SistemPencernaan:
+    def __init__(self):
+        self.organ_aktif = "Mulut"
+
+    def proses(self, makanan):
+        print(f"--- Memulai pencernaan: {makanan.nama} ---")
+        
+        # 1. Mulut
+        makanan.status = "Dikunyah (Bolus)"
+        print(f"[Mulut]: Menghancurkan {makanan.nama} secara mekanik & enzimatis.")
+
+        # 2. Kerongkongan
+        print(f"[Kerongkongan]: Gerak peristaltik mendorong bolus ke bawah.")
+
+        # 3. Lambung
+        makanan.status = "Cairan Asam (Kimus)"
+        print(f"[Lambung]: Mengaduk makanan dengan asam klorida (HCl).")
+
+        # 4. Usus Halus
+        makanan.nutrisi_terserap = True
+        makanan.status = "Sari Makanan"
+        print(f"[Usus Halus]: Penyerapan nutrisi {makanan.jenis} ke aliran darah.")
+
+        # 5. Usus Besar
+        makanan.status = "Ampas/Limbah"
+        print(f"[Usus Besar]: Penyerapan air dan pembentukan sisa makanan.")
+
+        # 6. Anus
+        print(f"[Anus]: Mengeluarkan sisa pencernaan.")
+        print("--- Proses Selesai ---")
+
+# Eksekusi Simulasi
+pencernaan = SistemPencernaan()
+makan_siang = Makanan("Nasi Goreng", "Karbohidrat & Lemak")
+
+pencernaan.proses(makan_siang)
